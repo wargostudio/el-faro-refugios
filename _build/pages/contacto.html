@@ -1,0 +1,49 @@
+<!--META {"title": "Contacto y reservas | El Faro Refugios de Montaña", "desc": "Consultá disponibilidad y tarifas de El Faro Refugios de Montaña por WhatsApp: +54 9 3546 65-1879. El Durazno, Villa Yacanto de Calamuchita, Córdoba.", "image": "noche-estrellas", "light": false}-->
+<section class="contact-hero" id="top">
+  <img src="assets/img/deck-atardecer.webp" alt="Atardecer desde el deck de El Faro" fetchpriority="high">
+  <div class="contact-hero-in" data-reveal>
+    <h1 class="pi-title light"><span class="caps">Tu refugio te está</span> <span class="script">Esperando</span></h1>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="cab-head" data-reveal>
+      <h2 class="title">Estamos para ayudarte</h2>
+      <p>Si tenés dudas, consultas o querés hacer una reserva, escribinos. Te respondemos personalmente lo antes posible por WhatsApp.</p>
+    </div>
+    <div class="c-cards">
+      <div class="c-card" data-reveal>{{ICON:pin}}<h3>Visitanos</h3><p>El Durazno, Villa Yacanto de Calamuchita.<br>Valle de Calamuchita.<br>Córdoba – Argentina.</p><a href="como-llegar.html">Cómo llegar</a></div>
+      <div class="c-card" data-reveal><span class="c-wa">{{WA_SVG}}</span><h3>WhatsApp</h3><p>+54 9 3546 65-1879</p><a href="{{WA}}" target="_blank" rel="noopener">Escribinos ahora</a></div>
+      <div class="c-card" data-reveal>{{ICON:calendario}}<h3>Reservas</h3><p>Disponibilidad, tarifas y estadía mínima: te lo contamos todo por chat.</p><a href="#consulta">Armar consulta</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="consulta" id="consulta">
+  <div class="wrap consulta-grid">
+    <div data-reveal>
+      <p class="kicker">Consulta rápida</p>
+      <h2 class="title">Armá tu consulta en <span class="script-inline">segundos</span></h2>
+      <p>Completá tus datos y se abre WhatsApp con el mensaje listo para enviar. No guardamos ninguna información en este sitio.</p>
+    </div>
+    <form class="wa-form" data-wa-form data-wa-num="{{WA_NUM}}" novalidate data-reveal>
+      <div class="f-row">
+        <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+      </div>
+      <div class="f-row two">
+        <label>Llegada<input type="date" name="llegada" required></label>
+        <label>Salida<input type="date" name="salida" required></label>
+      </div>
+      <div class="f-row two">
+        <label>Adultos<input type="number" name="adultos" min="1" max="20" value="2" required></label>
+        <label>Menores<input type="number" name="menores" min="0" max="20" value="0"></label>
+      </div>
+      <div class="f-row">
+        <label>Mensaje (opcional)<textarea name="mensaje" rows="3"></textarea></label>
+      </div>
+      <p class="f-error" data-form-error role="alert" hidden></p>
+      <button class="btn btn-wa" type="submit">{{WA_SVG}} Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>

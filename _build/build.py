@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Generador del sitio El Faro (solo para desarrollo; NO se sube al hosting).
+
+Arma cada página HTML de la raíz uniendo head + header + cuerpo + footer,
+para que el menú y el pie sean idénticos en todas las páginas.
+
+Uso:  python3 _build/build.py
+Cada archivo de _build/pages/ empieza con una línea  <!--META {...json...}-->
+"""
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PAGES = ROOT / "_build" / "pages"
+VERSION = "20261210c"
+DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
+WA_NUM = "5493546651879"
+WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20El%20Faro%20Refugios%20de%20Monta%C3%B1a"
+WA = f"https://wa.me/{WA_NUM}?text={WA_TXT}"
+
+NAV = [
+    ("index.html", "Inicio"),
+    ("cabanas.html", "Cabañas"),
+    ("galeria.html", "Galería"),
+    ("termas.html", "Termas del Sol"),
+    ("como-llegar.html", "Cómo llegar"),
+    ("preguntas.html", "Preguntas"),
+    ("contacto.html", "Contacto"),
+]
+
+# (archivo, texto alternativo, categoría, clase de tamaño en la grilla)
+PHOTOS = [
+    ("deck-atardecer", "Atardecer desde el deck", "exteriores", "g-tall"),
+    ("living", "Living principal", "interiores", ""),
+    ("cocina", "Cocina con barra de piedra", "interiores", ""),
+    ("exterior-pinos", "Cabaña entre pinos", "exteriores", "g-tall"),
+    ("dormitorio-twin", "Dormitorio twin", "interiores", ""),
+    ("comedor", "Comedor", "interiores", ""),
+    ("noche-estrellas", "Cielo estrellado sobre la cabaña", "entorno", "g-wide"),
+    ("dormitorio-piedra", "Dormitorio con muro de piedra", "interiores", ""),
+    ("bano", "Baño con bacha de piedra", "interiores", ""),
+    ("rio", "Río serrano", "entorno", ""),
+    ("fachada", "Fachada y deck", "exteriores", "g-wide"),
+    ("estar-hogar", "Estar con hogar a leña", "interiores", ""),
+    ("exterior-piedra", "Detalle exterior en piedra", "exteriores", ""),
+    ("entrada", "Entrada de la cabaña", "exteriores", ""),
+    ("hogar-tv", "Hogar de piedra", "interiores", ""),
+    ("dormitorio-vista", "Dormitorio con vista a las sierras", "interiores", ""),
+]
+
+ICONS = {
+    "fuego": '<path d="M24 6c2 7 10 10 10 20a10 10 0 0 1-20 0c0-5 3-8 4-11 1 3 3 4 4 4-1-5 0-9 2-13z"/><path d="M8 42h32M12 42l4-6M36 42l-4-6"/>',
+    "sierras": '<path d="M3 38l13-16 8 9 7-10 14 17z"/><circle cx="36" cy="11" r="4"/>',
+    "cocina": '<path d="M8 20h32v6a12 12 0 0 1-12 12h-8A12 12 0 0 1 8 26z"/><path d="M4 20h40M18 14c0-3 3-3 3-6M26 14c0-3 3-3 3-6"/>',
+    "estrellas": '<path d="M24 6l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M38 28l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zM10 30l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
+    "pino": '<path d="M24 4l-9 14h5l-8 12h7l-7 10h24l-7-10h7l-8-12h5z"/><path d="M24 40v5"/>',
+    "rio": '<path d="M4 20c5-4 9 4 14 0s9 4 14 0 9 4 12 1M4 29c5-4 9 4 14 0s9 4 14 0 9 4 12 1M4 38c5-4 9 4 14 0s9 4 14 0 9 4 12 1"/>',
+    "termas": '<path d="M6 32h36v4a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z"/><path d="M16 26c-3-4 3-6 0-10s3-6 0-10M24 26c-3-4 3-6 0-10s3-6 0-10M32 26c-3-4 3-6 0-10s3-6 0-10"/>',
+    "familia": '<circle cx="16" cy="13" r="5"/><circle cx="33" cy="15" r="4"/><path d="M6 40v-8a10 10 0 0 1 20 0v8M26 40v-6a7 7 0 0 1 14 0v6"/>',
+    "spa": '<path d="M24 42V20M24 30c-8 0-12-6-12-14 8 0 12 6 12 14zM24 26c6 0 10-5 10-12-6 0-10 5-10 12z"/>',
+    "resto": '<circle cx="24" cy="26" r="11"/><path d="M8 8v12a3 3 0 0 0 3 3v19M5 8v10M11 8v10M40 8c-3 2-4 6-4 12h4v22"/>',
+    "pin": '<path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24z"/><circle cx="24" cy="20" r="5"/>',
+    "auto": '<path d="M6 30l4-11a4 4 0 0 1 4-3h20a4 4 0 0 1 4 3l4 11v8H6z"/><path d="M6 30h36"/><circle cx="14" cy="36" r="3"/><circle cx="34" cy="36" r="3"/>',
+    "montana": '<path d="M2 42l16-26 8 12 6-8 14 22z"/><path d="M14 22l4 3 4-3"/>',
+    "calendario": '<rect x="6" y="10" width="36" height="32" rx="2"/><path d="M6 20h36M16 6v8M32 6v8"/>',
+    "cama": '<path d="M4 38V14M4 30h40v8M44 30v-6a6 6 0 0 0-6-6H20v12"/><circle cx="12" cy="24" r="4"/>',
+    "ventana": '<rect x="6" y="6" width="36" height="36" rx="1"/><path d="M24 6v36M6 24h36"/>',
+    "ducha": '<path d="M10 42V12a6 6 0 0 1 12 0v2"/><path d="M16 14h12M18 20v2M22 20v2M26 20v2M20 26v2M24 26v2"/>',
+    "cafe": '<path d="M8 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 28z"/><path d="M34 22h3a5 5 0 0 1 0 10h-3M14 6c0 3 3 3 3 6M22 6c0 3 3 3 3 6"/>',
+    "deck": '<path d="M4 20h40M8 20v22M40 20v22M4 28h40M4 36h40"/><path d="M10 20l14-12 14 12"/>',
+}
+
+
+def icon(name, cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return f'<svg{c} viewBox="0 0 48 48" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.7.7 5.4 2 7.7L.5 31.5l8-2.1c2.3 1.2 4.8 1.9 7.5 1.9 '
+          '8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.3c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5c-1.3-2-2-4.4-2-6.8C3.1 8.9 '
+          '8.9 3.1 16 3.1S28.9 8.9 28.9 16 23.1 28.8 16 28.8zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.6-.2-.4 '
+          '0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 '
+          '1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5z"/></svg>')
+
+MARK = ('<svg class="{cls}" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+        '<path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M72 12 v-8 M66 8 h12"/></svg>')
+
+
+def gallery(items, filters=False):
+    out = []
+    for f, alt, cat, size in items:
+        cls = f' class="{size}"' if size else ""
+        out.append(f'    <a{cls} href="assets/img/{f}.webp" data-cat="{cat}"><img src="assets/img/{f}-800.webp" alt="{alt}" loading="lazy"></a>')
+    return "\n".join(out)
+
+
+def head(meta, page):
+    url = DOMAIN + ("" if page == "index.html" else page)
+    img = DOMAIN + "assets/img/" + meta.get("image", "fachada") + ".webp"
+    robots = "noindex, follow" if page == "404.html" else "index, follow"
+    extra = meta.get("head_extra", "")
+    preload = f'<link rel="preload" as="image" href="assets/img/{meta["preload"]}.webp" fetchpriority="high">\n' if meta.get("preload") else ""
+    return f"""<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+{'<base href="/">' + chr(10) if page == "404.html" else ""}<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{meta["title"]}</title>
+<meta name="description" content="{meta["desc"]}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#15323a">
+<meta name="robots" content="{robots}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="El Faro Refugios de Montaña">
+<meta property="og:title" content="{meta["title"]}">
+<meta property="og:description" content="{meta["desc"]}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v={VERSION}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Kumbh+Sans:wght@200;300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+{preload}<link rel="stylesheet" href="styles.css?v={VERSION}">
+{extra}</head>"""
+
+
+def header(page, light, extra_cls=""):
+    links = []
+    for href, label in NAV:
+        cur = ' aria-current="page"' if href == page else ""
+        links.append(f'    <a href="{href}"{cur}>{label}</a>')
+    links.append(f'    <a class="nav-cta" href="{WA}" target="_blank" rel="noopener">Reservar</a>')
+    nav = "\n".join(links)
+    body_cls = ("inner" if light else "home") + (" " + extra_cls if extra_cls else "")
+    return f"""<body class="{body_cls}">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="header" data-header>
+  <a class="brand" href="index.html" aria-label="El Faro Refugios de Montaña — inicio">
+    {MARK.format(cls="brand-mark")}
+    <span class="brand-text"><small>— Refugios de Montaña —</small><strong>El Faro</strong></span>
+  </a>
+  <nav class="nav" id="menu" aria-label="Principal">
+{nav}
+  </nav>
+  <button class="burger" data-burger aria-label="Abrir menú" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+"""
+
+
+def footer():
+    links = "\n".join(f'        <li><a href="{h}">{l}</a></li>' for h, l in NAV[1:])
+    return f"""
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <p>El Durazno, Villa Yacanto de Calamuchita.<br>Valle de Calamuchita · Córdoba – Argentina.</p>
+      <p class="foot-alt">990 m s. n. m.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Links útiles</h4>
+      <ul class="foot-links">
+{links}
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Reservas</h4>
+      <p><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp: +54 9 3546 65-1879</a></p>
+      <a class="foot-cta" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>Consultar disponibilidad</span></a>
+    </div>
+    <a class="foot-brand" href="index.html" aria-label="El Faro Refugios de Montaña">
+      {MARK.format(cls="")}
+      <span><small>— Refugios de Montaña —</small><strong>El Faro</strong></span>
+    </a>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© <span data-year>2026</span> El Faro Refugios de Montaña · Todos los derechos reservados · Diseño y Desarrollo web por <a href="https://wargostudio.com" target="_blank" rel="noopener">Wargo Studio</a></p>
+    <div class="foot-social"><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a></div>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" data-totop aria-label="Volver arriba"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a>
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">{WA_SVG}</a>
+
+<div class="lb" data-lightbox role="dialog" aria-modal="true" aria-label="Galería ampliada" hidden>
+  <button class="lb-close" data-lb-close aria-label="Cerrar">&times;</button>
+  <button class="lb-nav lb-prev" data-lb-prev aria-label="Foto anterior">&#8249;</button>
+  <figure><img data-lb-img src="" alt=""><figcaption data-lb-cap></figcaption></figure>
+  <button class="lb-nav lb-next" data-lb-next aria-label="Foto siguiente">&#8250;</button>
+</div>
+
+<script defer src="main.js?v={VERSION}"></script>
+</body>
+</html>
+"""
+
+SPLASH = """<div class="splash" data-splash aria-hidden="true">
+  <div class="splash-mark">
+    <svg class="splash-svg" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M72 12 v-8 M66 8 h12"/></svg>
+    <span>El Faro</span>
+  </div>
+</div>
+"""
+
+
+def render(text):
+    """Reemplaza los marcadores {{...}} de los cuerpos de página."""
+    def rep(m):
+        key = m.group(1).strip()
+        if key == "WA":
+            return WA
+        if key == "WA_NUM":
+            return WA_NUM
+        if key == "WA_SVG":
+            return WA_SVG
+        if key == "GALLERY_ALL":
+            return gallery(PHOTOS)
+        if key.startswith("GALLERY:"):
+            names = key.split(":", 1)[1].split(",")
+            lookup = {p[0]: p for p in PHOTOS}
+            return gallery([(lookup[n][0], lookup[n][1], lookup[n][2], "") for n in names])
+        if key.startswith("ICON:"):
+            parts = key.split(":")
+            return icon(parts[1], parts[2] if len(parts) > 2 else "")
+        raise KeyError(key)
+    return re.sub(r"\{\{([^}]+)\}\}", rep, text)
+
+
+def build():
+    built = []
+    for src in sorted(PAGES.glob("*.html")):
+        raw = src.read_text(encoding="utf-8")
+        first, body = raw.split("\n", 1)
+        meta = json.loads(re.match(r"<!--META (.*)-->", first).group(1))
+        page = src.name
+        html = head(meta, page) + "\n" + header(page, meta.get("light", True), meta.get("body_class", ""))
+        if meta.get("splash"):
+            html += SPLASH
+        html += '<main id="contenido">\n' + render(body).rstrip() + "\n</main>\n" + footer()
+        (ROOT / page).write_text(html, encoding="utf-8")
+        built.append(page)
+    # sitemap
+    urls = "\n".join(
+        f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc><lastmod>2026-12-09</lastmod><priority>{'1.0' if p == 'index.html' else '0.8'}</priority></url>"
+        for p in [h for h, _ in NAV])
+    (ROOT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        encoding="utf-8")
+    print("Generadas:", ", ".join(built))
+
+
+if __name__ == "__main__":
+    build()

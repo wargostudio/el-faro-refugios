@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xn--elfarorefugiosdemontaa-4ec.com.ar/sitemap.xml
