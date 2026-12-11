@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261211e"
+VERSION = "20261211f"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
@@ -31,25 +31,25 @@ NAV = [
 
 # (archivo, texto alternativo, categoría, clase de tamaño en la grilla)
 # Páginas que no están en el menú pero van al sitemap
-EXTRA_PAGES = ["cabana-zinnia.html", "cabana-la-julieta.html"]
+EXTRA_PAGES = ["cabana-zinnia.html", "cabana-la-julieta.html", "cabana-buena-vista.html"]
 
 PHOTOS = [
-    ("deck-atardecer", "Atardecer desde el deck", "exteriores", "g-tall"),
+    ("deck-atardecer", "Cabaña Buena Vista: atardecer sobre las sierras desde el ventanal", "exteriores buenavista", "g-tall"),
     ("living", "Living principal", "interiores", ""),
     ("cocina", "Cocina con barra de piedra", "interiores", ""),
-    ("exterior-pinos", "Cabaña entre pinos", "exteriores", "g-tall"),
+    ("exterior-pinos", "Cabaña Buena Vista entre pinos, con las sierras de fondo", "exteriores buenavista", "g-tall"),
     ("dormitorio-twin", "Dormitorio twin", "interiores", ""),
     ("comedor", "Comedor", "interiores", ""),
-    ("noche-estrellas", "Cielo estrellado sobre la cabaña", "entorno", "g-wide"),
+    ("noche-estrellas", "Cielo estrellado sobre la cabaña Buena Vista iluminada", "entorno buenavista", "g-wide"),
     ("dormitorio-piedra", "Dormitorio con muro de piedra", "interiores", ""),
     ("bano", "Baño con bacha de piedra", "interiores", ""),
     ("rio", "Río serrano", "entorno", ""),
-    ("fachada", "Fachada y deck", "exteriores", "g-wide"),
+    ("fachada", "Cabaña Buena Vista: deck colgado sobre la ladera", "exteriores buenavista", "g-wide"),
     ("estar-hogar", "Estar con hogar a leña", "interiores", ""),
-    ("exterior-piedra", "Detalle exterior en piedra", "exteriores", ""),
+    ("exterior-piedra", "Cabaña Buena Vista: muro de piedra y deck asomado al bosque", "exteriores buenavista", ""),
     ("entrada", "Entrada de la cabaña", "exteriores", ""),
     ("hogar-tv", "Hogar de piedra", "interiores", ""),
-    ("dormitorio-vista", "Dormitorio con vista a las sierras", "interiores", ""),
+    ("dormitorio-vista", "Cabaña Buena Vista: suite con ventanal en esquina al valle y las sierras", "interiores buenavista", ""),
     # Cabaña Zinnia (fotos del cliente, 2026-12-11)
     ("zinnia/dormitorio-panoramico", "Cabaña Zinnia: dormitorio con ventanal en esquina a las sierras", "interiores zinnia", "g-wide"),
     ("zinnia/living", "Cabaña Zinnia: living con muro de piedra", "interiores zinnia", "g-tall"),
@@ -71,6 +71,15 @@ PHOTOS = [
     ("julieta/dormitorio-suite", "Cabaña La Julieta: suite matrimonial con muro de piedra", "interiores julieta", "g-tall"),
     ("julieta/pileta", "Cabaña La Julieta: pileta con reposeras y deck", "exteriores julieta", "g-tall"),
     ("julieta/cartel", "Cartel de La Julieta, casa de montaña, con las cabañas entre los pinos", "entorno julieta", ""),
+    # Cabaña Buena Vista (fotos del cliente, 2026-12-11; varias fotos viejas de arriba también son de esta cabaña)
+    ("buenavista/exterior-bosque", "Cabaña Buena Vista: casa de piedra y madera entre los pinos, con deck y vista a las sierras", "exteriores buenavista", "g-tall"),
+    ("buenavista/living", "Cabaña Buena Vista: living con hogar de piedra, techo de vigas y araña de luz", "interiores buenavista", "g-tall"),
+    ("buenavista/dormitorio-piedra", "Cabaña Buena Vista: cama doble frente a un muro de piedra", "interiores buenavista", "g-wide"),
+    ("buenavista/deck-velas", "Cabaña Buena Vista: velas sobre la mesa del deck al atardecer", "exteriores buenavista", "g-tall"),
+    ("buenavista/bano", "Cabaña Buena Vista: baño con bacha sobre mesada de madera maciza", "interiores buenavista", "g-tall"),
+    ("buenavista/entrada", "Cabaña Buena Vista: entrada entre columnas de piedra", "exteriores buenavista", ""),
+    ("buenavista/casa-loma", "Cabaña Buena Vista en lo alto de la loma, entre pinos", "exteriores buenavista", "g-wide"),
+    ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", ""),
 ]
 
 ICONS = {
@@ -251,6 +260,11 @@ def render(text):
         if key.startswith("GALLERY_PREFIX:"):
             pre = key.split(":", 1)[1]
             return gallery([p for p in PHOTOS if p[0].startswith(pre)])
+        if key.startswith("GALLERY_SIZED:"):
+            # Lista explícita que conserva el tamaño de grilla de cada foto
+            names = key.split(":", 1)[1].split(",")
+            lookup = {p[0]: p for p in PHOTOS}
+            return gallery([lookup[n] for n in names])
         if key.startswith("GALLERY:"):
             names = key.split(":", 1)[1].split(",")
             lookup = {p[0]: p for p in PHOTOS}

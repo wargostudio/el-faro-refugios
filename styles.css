@@ -744,3 +744,8 @@ a.pill:hover { background: var(--petroleo); }
   .brand-text strong { font-size: .92rem; letter-spacing: .1em; }
   .brand-text small { font-size: .46rem; letter-spacing: .16em; }
 }
+
+/* Cabaña Buena Vista: enlace a Instagram en la ficha */
+.stay-ig { margin-top: 18px; font-size: .86rem; }
+.stay-ig a { color: var(--cafe); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.stay-ig a:hover { color: var(--petroleo); }
