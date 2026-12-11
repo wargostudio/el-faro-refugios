@@ -775,3 +775,15 @@ a.pill:hover { background: var(--petroleo); }
 @media (max-width: 560px) {
   .unit { padding: 34px 24px; }
 }
+
+/* Menú móvil: fondo opaco y texto claro en todas las páginas
+   (va al final para ganarle a ".inner .nav a", que lo dejaba petróleo sobre petróleo) */
+@media (max-width: 1180px) {
+  .nav, .inner .nav { background: var(--petroleo-3); }
+  .nav a:not(.nav-cta), .inner .nav a:not(.nav-cta) { color: var(--blanco); font-size: 1.05rem; letter-spacing: .18em; }
+  .nav a:not(.nav-cta):hover, .inner .nav a:not(.nav-cta):hover,
+  .nav a[aria-current="page"], .inner .nav a[aria-current="page"] { color: var(--oro-claro); }
+  .nav .nav-cta, .inner .nav .nav-cta { margin-top: 10px; font-size: .8rem; padding: 13px 30px; }
+  .nav .nav-cta:hover, .inner .nav .nav-cta:hover { background: var(--oro-osc); border-color: var(--oro-osc); }
+  .menu-open .brand-text small { color: var(--oro-claro); }
+}
