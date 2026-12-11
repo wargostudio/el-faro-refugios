@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261211h"
+VERSION = "20261211j"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
@@ -31,7 +31,7 @@ NAV = [
 
 # (archivo, texto alternativo, categoría, clase de tamaño en la grilla)
 # Páginas que no están en el menú pero van al sitemap
-EXTRA_PAGES = ["cabana-zinnia.html", "cabana-la-julieta.html", "cabana-buena-vista.html"]
+EXTRA_PAGES = ["cabana-zinnia.html", "cabana-la-julieta.html", "cabana-buena-vista.html", "cabana-latitud-28.html"]
 
 PHOTOS = [
     ("deck-atardecer", "Cabaña Buena Vista: atardecer sobre las sierras desde el ventanal", "exteriores buenavista", "g-tall"),
@@ -79,6 +79,9 @@ PHOTOS = [
     ("buenavista/bano", "Cabaña Buena Vista: baño con bacha sobre mesada de madera maciza", "interiores buenavista", "g-tall"),
     ("buenavista/entrada", "Cabaña Buena Vista: entrada entre columnas de piedra", "exteriores buenavista", ""),
     ("buenavista/casa-loma", "Cabaña Buena Vista en lo alto de la loma, entre pinos", "exteriores buenavista", "g-wide"),
+    ("latitud28/living", "Latitud 28: living con sillón de madera, muro de piedra y lámpara de fibra", "interiores latitud28", "g-tall"),
+    ("latitud28/cocina-barra", "Latitud 28: cocina con barra de piedra y ventana al bosque", "interiores latitud28", "g-tall"),
+    ("latitud28/comedor", "Latitud 28: comedor con mesa redonda bajo una lámpara de fibra", "interiores latitud28", "g-tall"),
     ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", ""),
 ]
 
