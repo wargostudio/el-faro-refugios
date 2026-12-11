@@ -745,11 +745,6 @@ a.pill:hover { background: var(--petroleo); }
   .brand-text small { font-size: .46rem; letter-spacing: .16em; }
 }
 
-/* Cabaña Buena Vista: enlace a Instagram en la ficha */
-.stay-ig { margin-top: 18px; font-size: .86rem; }
-.stay-ig a { color: var(--cafe); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
-.stay-ig a:hover { color: var(--petroleo); }
-
 /* Latitud 28: fotos verticales del video (464 px) y las dos casas */
 .lat-photos { padding: 0 0 20px; background: var(--crema); }
 .lat-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1080px; }
@@ -765,7 +760,6 @@ a.pill:hover { background: var(--petroleo); }
 .unit .pi-title { margin: 4px 0 22px; }
 .unit > p:not(.kicker) { color: var(--texto-suave); margin-bottom: 26px; }
 .unit .btn { margin-top: auto; align-self: flex-start; }
-.lat-ig { text-align: center; margin-top: 36px; }
 @media (max-width: 860px) {
   .units { grid-template-columns: 1fr; }
   .lat-trio { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; scrollbar-width: none; }
@@ -787,3 +781,13 @@ a.pill:hover { background: var(--petroleo); }
   .nav .nav-cta:hover, .inner .nav .nav-cta:hover { background: var(--oro-osc); border-color: var(--oro-osc); }
   .menu-open .brand-text small { color: var(--oro-claro); }
 }
+
+/* Botón de Instagram (Buena Vista y Latitud 28) */
+.btn-ig { border-color: var(--petroleo); color: var(--petroleo); font-family: var(--f-body); font-weight: 600; letter-spacing: .04em; text-transform: none; font-size: .95rem; padding: 12px 24px; border-radius: 100px; gap: 10px; }
+.btn-ig svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; flex-shrink: 0; }
+.btn-ig svg .ig-dot { fill: currentColor; stroke: none; }
+.btn-ig:hover { background: var(--petroleo); color: var(--blanco); }
+.stay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.lat-ig { text-align: center; margin-top: 44px; display: grid; justify-items: center; gap: 14px; }
+.lat-ig p { color: var(--texto-suave); }
+@media (max-width: 420px) { .btn-ig { font-size: .88rem; padding: 11px 20px; } }
