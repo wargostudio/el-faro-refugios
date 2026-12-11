@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261211d"
+VERSION = "20261211e"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
@@ -111,7 +111,7 @@ WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.4.5.5 7
           '1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5z"/></svg>')
 
 MARK = ('<svg class="{cls}" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
-        '<path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M72 12 v-8 M66 8 h12"/></svg>')
+        '<path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M61.8 24 l5.2 4 5.5-5 5.5 5 6.3-4"/></svg>')
 
 
 def gallery(items, filters=False):
@@ -229,7 +229,7 @@ def footer():
 
 SPLASH = """<div class="splash" data-splash aria-hidden="true">
   <div class="splash-mark">
-    <svg class="splash-svg" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M72 12 v-8 M66 8 h12"/></svg>
+    <svg class="splash-svg" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M61.8 24 l5.2 4 5.5-5 5.5 5 6.3-4"/></svg>
     <span>Refugios de Montaña</span>
   </div>
 </div>
