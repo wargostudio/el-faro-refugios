@@ -217,7 +217,7 @@
           x.setAttribute("aria-pressed", x === b ? "true" : "false");
         });
         $$("a", grid).forEach(function (a) {
-          var hide = f !== "todas" && a.getAttribute("data-cat") !== f;
+          var hide = f !== "todas" && (" " + a.getAttribute("data-cat") + " ").indexOf(" " + f + " ") < 0;
           a.classList.toggle("is-hidden", hide);
         });
       });

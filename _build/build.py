@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261210c"
+VERSION = "20261211a"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20El%20Faro%20Refugios%20de%20Monta%C3%B1a"
@@ -30,6 +30,9 @@ NAV = [
 ]
 
 # (archivo, texto alternativo, categoría, clase de tamaño en la grilla)
+# Páginas que no están en el menú pero van al sitemap
+EXTRA_PAGES = ["cabana-zinnia.html"]
+
 PHOTOS = [
     ("deck-atardecer", "Atardecer desde el deck", "exteriores", "g-tall"),
     ("living", "Living principal", "interiores", ""),
@@ -47,6 +50,20 @@ PHOTOS = [
     ("entrada", "Entrada de la cabaña", "exteriores", ""),
     ("hogar-tv", "Hogar de piedra", "interiores", ""),
     ("dormitorio-vista", "Dormitorio con vista a las sierras", "interiores", ""),
+    # Cabaña Zinnia (fotos del cliente, 2026-12-11)
+    ("zinnia/dormitorio-panoramico", "Cabaña Zinnia: dormitorio con ventanal en esquina a las sierras", "interiores zinnia", "g-wide"),
+    ("zinnia/living", "Cabaña Zinnia: living con muro de piedra", "interiores zinnia", "g-tall"),
+    ("zinnia/exterior-pileta", "Cabaña Zinnia: galería y pileta sobre muro de piedra", "exteriores zinnia", "g-wide"),
+    ("zinnia/comedor", "Cabaña Zinnia: comedor con lámpara de fibras naturales", "interiores zinnia", "g-tall"),
+    ("zinnia/deck-hamaca", "Cabaña Zinnia: galería con hamaca paraguaya", "exteriores zinnia", "g-tall"),
+    ("zinnia/cocina-barra", "Cabaña Zinnia: barra de madera y piedra en la cocina", "interiores zinnia", ""),
+    ("zinnia/quincho-parrilla", "Cabaña Zinnia: mesa de galería y parrilla de piedra", "exteriores zinnia", ""),
+    ("zinnia/dormitorio-vista", "Cabaña Zinnia: cama frente al ventanal y el valle", "interiores zinnia", ""),
+    ("zinnia/reposera-vista", "Cabaña Zinnia: reposera en el deck con vista a las sierras", "exteriores zinnia", "g-tall"),
+    ("zinnia/bano", "Cabaña Zinnia: baño con bacha de apoyo y mesada de madera", "interiores zinnia", ""),
+    ("zinnia/deck-galeria", "Cabaña Zinnia: deck de madera y galería", "exteriores zinnia", ""),
+    ("zinnia/galeria-futon", "Cabaña Zinnia: galería con futón y faroles", "exteriores zinnia", ""),
+    ("zinnia/deck-arbol", "Cabaña Zinnia: deck bajo el árbol con vista al valle", "entorno zinnia", ""),
 ]
 
 ICONS = {
@@ -68,6 +85,9 @@ ICONS = {
     "ventana": '<rect x="6" y="6" width="36" height="36" rx="1"/><path d="M24 6v36M6 24h36"/>',
     "ducha": '<path d="M10 42V12a6 6 0 0 1 12 0v2"/><path d="M16 14h12M18 20v2M22 20v2M26 20v2M20 26v2M24 26v2"/>',
     "cafe": '<path d="M8 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 8 28z"/><path d="M34 22h3a5 5 0 0 1 0 10h-3M14 6c0 3 3 3 3 6M22 6c0 3 3 3 3 6"/>',
+    "frio": '<path d="M24 4v40M7 14l34 20M7 34l34-20"/><path d="M19 8l5 5 5-5M19 40l5-5 5 5M6 20l7-1-2-7M42 28l-7 1 2 7M6 28l7 1-2 7M42 20l-7-1 2-7"/>',
+    "pileta": '<path d="M4 34c5-4 9 4 14 0s9 4 14 0 9 4 12 1M4 42c5-4 9 4 14 0s9 4 14 0 9 4 12 1"/><path d="M14 28V8a4 4 0 0 1 8 0M30 28V8a4 4 0 0 1 8 0M14 14h16M14 21h16"/>',
+    "hamaca": '<path d="M4 10l6 4M44 10l-6 4"/><path d="M10 14c4 14 24 14 28 0"/><path d="M10 14h28M4 10v32M44 10v32"/>',
     "deck": '<path d="M4 20h40M8 20v22M40 20v22M4 28h40M4 36h40"/><path d="M10 20l14-12 14 12"/>',
 }
 
@@ -127,10 +147,10 @@ def head(meta, page):
 {extra}</head>"""
 
 
-def header(page, light, extra_cls=""):
+def header(page, light, extra_cls="", nav_page=""):
     links = []
     for href, label in NAV:
-        cur = ' aria-current="page"' if href == page else ""
+        cur = ' aria-current="page"' if href == (nav_page or page) else ""
         links.append(f'    <a href="{href}"{cur}>{label}</a>')
     links.append(f'    <a class="nav-cta" href="{WA}" target="_blank" rel="noopener">Reservar</a>')
     nav = "\n".join(links)
@@ -217,6 +237,8 @@ def render(text):
             return WA_SVG
         if key == "GALLERY_ALL":
             return gallery(PHOTOS)
+        if key == "GALLERY_ZINNIA":
+            return gallery([p for p in PHOTOS if p[0].startswith("zinnia/")])
         if key.startswith("GALLERY:"):
             names = key.split(":", 1)[1].split(",")
             lookup = {p[0]: p for p in PHOTOS}
@@ -235,7 +257,7 @@ def build():
         first, body = raw.split("\n", 1)
         meta = json.loads(re.match(r"<!--META (.*)-->", first).group(1))
         page = src.name
-        html = head(meta, page) + "\n" + header(page, meta.get("light", True), meta.get("body_class", ""))
+        html = head(meta, page) + "\n" + header(page, meta.get("light", True), meta.get("body_class", ""), meta.get("nav", ""))
         if meta.get("splash"):
             html += SPLASH
         html += '<main id="contenido">\n' + render(body).rstrip() + "\n</main>\n" + footer()
@@ -243,8 +265,8 @@ def build():
         built.append(page)
     # sitemap
     urls = "\n".join(
-        f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc><lastmod>2026-12-09</lastmod><priority>{'1.0' if p == 'index.html' else '0.8'}</priority></url>"
-        for p in [h for h, _ in NAV])
+        f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc><lastmod>2026-12-11</lastmod><priority>{'1.0' if p == 'index.html' else '0.8'}</priority></url>"
+        for p in [h for h, _ in NAV] + EXTRA_PAGES)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
         encoding="utf-8")
