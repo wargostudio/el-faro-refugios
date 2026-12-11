@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador del sitio El Faro (solo para desarrollo; NO se sube al hosting).
+"""Generador del sitio Refugios de Montaña (solo para desarrollo; NO se sube al hosting).
 
 Arma cada página HTML de la raíz uniendo head + header + cuerpo + footer,
 para que el menú y el pie sean idénticos en todas las páginas.
@@ -13,10 +13,10 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261211c"
+VERSION = "20261211d"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
-WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20El%20Faro%20Refugios%20de%20Monta%C3%B1a"
+WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
 WA = f"https://wa.me/{WA_NUM}?text={WA_TXT}"
 
 NAV = [
@@ -140,7 +140,7 @@ def head(meta, page):
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="El Faro Refugios de Montaña">
+<meta property="og:site_name" content="Refugios de Montaña">
 <meta property="og:title" content="{meta["title"]}">
 <meta property="og:description" content="{meta["desc"]}">
 <meta property="og:url" content="{url}">
@@ -169,9 +169,9 @@ def header(page, light, extra_cls="", nav_page=""):
     return f"""<body class="{body_cls}">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="header" data-header>
-  <a class="brand" href="index.html" aria-label="El Faro Refugios de Montaña — inicio">
+  <a class="brand" href="index.html" aria-label="Refugios de Montaña — inicio">
     {MARK.format(cls="brand-mark")}
-    <span class="brand-text"><small>— Refugios de Montaña —</small><strong>El Faro</strong></span>
+    <span class="brand-text"><small>— El Durazno · Córdoba —</small><strong>Refugios de Montaña</strong></span>
   </a>
   <nav class="nav" id="menu" aria-label="Principal">
 {nav}
@@ -201,13 +201,13 @@ def footer():
       <p><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp: +54 9 3546 65-1879</a></p>
       <a class="foot-cta" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>Consultar disponibilidad</span></a>
     </div>
-    <a class="foot-brand" href="index.html" aria-label="El Faro Refugios de Montaña">
+    <a class="foot-brand" href="index.html" aria-label="Refugios de Montaña">
       {MARK.format(cls="")}
-      <span><small>— Refugios de Montaña —</small><strong>El Faro</strong></span>
+      <span><small>— El Durazno · Córdoba —</small><strong>Refugios<br>de Montaña</strong></span>
     </a>
   </div>
   <div class="wrap foot-bottom">
-    <p>© <span data-year>2026</span> El Faro Refugios de Montaña · Todos los derechos reservados · Diseño y Desarrollo web por <a href="https://wargostudio.com" target="_blank" rel="noopener">Wargo Studio</a></p>
+    <p>© <span data-year>2026</span> Refugios de Montaña · Todos los derechos reservados · Diseño y Desarrollo web por <a href="https://wargostudio.com" target="_blank" rel="noopener">Wargo Studio</a></p>
     <div class="foot-social"><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a></div>
   </div>
 </footer>
@@ -230,7 +230,7 @@ def footer():
 SPLASH = """<div class="splash" data-splash aria-hidden="true">
   <div class="splash-mark">
     <svg class="splash-svg" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M72 12 v-8 M66 8 h12"/></svg>
-    <span>El Faro</span>
+    <span>Refugios de Montaña</span>
   </div>
 </div>
 """

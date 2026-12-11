@@ -1,6 +1,6 @@
-# El Faro Refugios de Montaña — sitio web
+# Refugios de Montaña — sitio web
 
-Sitio estático de varias páginas (HTML, CSS y JavaScript sin frameworks) para El Faro Refugios de Montaña, El Durazno, Villa Yacanto de Calamuchita, Córdoba. Está listo para Hostinger.
+Sitio estático de varias páginas (HTML, CSS y JavaScript sin frameworks) para Refugios de Montaña, El Durazno, Villa Yacanto de Calamuchita, Córdoba. Está listo para Hostinger.
 
 ## Estructura
 - `index.html`, `cabanas.html`, `galeria.html`, `termas.html`, `como-llegar.html`, `preguntas.html`, `contacto.html`, `404.html`: páginas generadas.

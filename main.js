@@ -1,11 +1,11 @@
-/* El Faro — Refugios de Montaña · main.js · v20261209b
+/* Refugios de Montaña · main.js · v20261209b
    IIFE clásico (sin módulos) para que funcione en file://, Hostinger y cualquier hosting. */
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
 
   function safe(fn, name) {
-    try { fn(); } catch (err) { if (window.console) console.warn("[El Faro] " + name + ":", err); }
+    try { fn(); } catch (err) { if (window.console) console.warn("[Refugios] " + name + ":", err); }
   }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -252,7 +252,7 @@
       }
       err.hidden = true;
       var lines = [
-        "Hola! Quiero consultar disponibilidad en El Faro Refugios de Montaña.",
+        "Hola! Quiero consultar disponibilidad en Refugios de Montaña.",
         "Nombre: " + form.nombre.value.trim(),
         "Llegada: " + fmt(form.llegada.value),
         "Salida: " + fmt(form.salida.value),

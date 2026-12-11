@@ -1,5 +1,5 @@
 /* =========================================================
-   El Faro — Refugios de Montaña
+   Refugios de Montaña
    Estilos · v20261209 · Wargo Studio
    ========================================================= */
 
@@ -730,3 +730,17 @@ a.pill:hover { background: var(--petroleo); }
 .cab-feature + .cab-feature { margin-top: 40px; }
 .cab-feature.reverse .cf-img { order: 2; }
 @media (max-width: 980px) { .cab-feature.reverse .cf-img { order: 0; } }
+
+/* Marca "Refugios de Montaña" (sin "El Faro"): nombre más largo, tipografía más compacta */
+.brand-text strong { font-size: 1.12rem; letter-spacing: .14em; white-space: nowrap; }
+.brand-text small { letter-spacing: .24em; }
+.foot-brand strong { font-size: 1.25rem; line-height: 1.15; letter-spacing: .16em; }
+.splash-mark span { letter-spacing: .18em; text-align: center; }
+@media (min-width: 1181px) and (max-width: 1320px) {
+  .brand-text strong { font-size: .98rem; letter-spacing: .1em; }
+  .brand-mark { width: 44px; }
+}
+@media (max-width: 600px) {
+  .brand-text strong { font-size: .92rem; letter-spacing: .1em; }
+  .brand-text small { font-size: .46rem; letter-spacing: .16em; }
+}
