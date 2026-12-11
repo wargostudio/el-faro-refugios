@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261211a"
+VERSION = "20261211b"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20El%20Faro%20Refugios%20de%20Monta%C3%B1a"
@@ -31,7 +31,7 @@ NAV = [
 
 # (archivo, texto alternativo, categoría, clase de tamaño en la grilla)
 # Páginas que no están en el menú pero van al sitemap
-EXTRA_PAGES = ["cabana-zinnia.html"]
+EXTRA_PAGES = ["cabana-zinnia.html", "cabana-la-julieta.html"]
 
 PHOTOS = [
     ("deck-atardecer", "Atardecer desde el deck", "exteriores", "g-tall"),
@@ -64,6 +64,13 @@ PHOTOS = [
     ("zinnia/deck-galeria", "Cabaña Zinnia: deck de madera y galería", "exteriores zinnia", ""),
     ("zinnia/galeria-futon", "Cabaña Zinnia: galería con futón y faroles", "exteriores zinnia", ""),
     ("zinnia/deck-arbol", "Cabaña Zinnia: deck bajo el árbol con vista al valle", "entorno zinnia", ""),
+    # Cabaña La Julieta (fotos del cliente, 2026-12-11)
+    ("julieta/exterior-aerea", "Cabaña La Julieta: vista de la casa con deck y pileta entre el bosque", "exteriores julieta", "g-wide"),
+    ("julieta/living", "Cabaña La Julieta: living con ventanales al bosque", "interiores julieta", "g-tall"),
+    ("julieta/galeria-deck", "Cabaña La Julieta: galería de madera con mesa y vista a los pinos", "exteriores julieta", "g-wide"),
+    ("julieta/dormitorio-suite", "Cabaña La Julieta: suite matrimonial con muro de piedra", "interiores julieta", "g-tall"),
+    ("julieta/pileta", "Cabaña La Julieta: pileta con reposeras y deck", "exteriores julieta", "g-tall"),
+    ("julieta/cartel", "Cartel de La Julieta, casa de montaña, con las cabañas entre los pinos", "entorno julieta", ""),
 ]
 
 ICONS = {
@@ -237,8 +244,9 @@ def render(text):
             return WA_SVG
         if key == "GALLERY_ALL":
             return gallery(PHOTOS)
-        if key == "GALLERY_ZINNIA":
-            return gallery([p for p in PHOTOS if p[0].startswith("zinnia/")])
+        if key.startswith("GALLERY_PREFIX:"):
+            pre = key.split(":", 1)[1]
+            return gallery([p for p in PHOTOS if p[0].startswith(pre)])
         if key.startswith("GALLERY:"):
             names = key.split(":", 1)[1].split(",")
             lookup = {p[0]: p for p in PHOTOS}

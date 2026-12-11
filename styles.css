@@ -721,3 +721,12 @@ a.pill:hover { background: var(--petroleo); }
   .cab-feature { grid-template-columns: 1fr; }
   .cf-img { min-height: 0; aspect-ratio: 4/3; }
 }
+
+/* Ficha: datos clave (capacidad, habitaciones, baños) */
+.stay-facts { list-style: none; display: grid; gap: 14px; margin: 0 0 24px; padding: 18px 0; border-top: 1px solid var(--arena); border-bottom: 1px solid var(--arena); }
+.stay-facts li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; font-size: .9rem; color: var(--texto-suave); line-height: 1.45; }
+.stay-facts svg { width: 28px; height: 28px; fill: none; stroke: var(--oro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.stay-facts strong { display: block; color: var(--petroleo); font-weight: 600; font-size: .95rem; }
+.cab-feature + .cab-feature { margin-top: 40px; }
+.cab-feature.reverse .cf-img { order: 2; }
+@media (max-width: 980px) { .cab-feature.reverse .cf-img { order: 0; } }
