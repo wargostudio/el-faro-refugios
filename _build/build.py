@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261211b"
+VERSION = "20261211c"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20El%20Faro%20Refugios%20de%20Monta%C3%B1a"
@@ -146,7 +146,11 @@ def head(meta, page):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v={VERSION}" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v={VERSION}">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v={VERSION}">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v={VERSION}">
+<link rel="manifest" href="site.webmanifest?v={VERSION}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Kumbh+Sans:wght@200;300;400;600&family=Pinyon+Script&display=swap" rel="stylesheet">
