@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261214b"
+VERSION = "20261214c"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
@@ -104,6 +104,21 @@ PHOTOS = [
     ("latitud28/exterior-acceso", "Latitud 28: acceso de ripio a la casa, con la galería al fondo", "exteriores latitud28", "g-wide"),
     ("latitud28/lavandas", "Lavandas en flor frente al deck de Latitud 28, con las sierras de fondo", "entorno latitud28", ""),
     ("latitud28/cama-ventana", "Latitud 28: cama individual junto a la ventana y el muro de piedra", "interiores latitud28", ""),
+    ("loft/exterior-deck", "Latitud Loft: deck de madera con pileta frente a la casa", "exteriores latitud28 loft", "g-tall"),
+    ("loft/vista-pileta", "Latitud Loft: vista desde el living a la pileta y el valle al atardecer", "exteriores latitud28 loft", "g-tall"),
+    ("loft/exterior-pileta", "Latitud Loft: la casa de piedra y madera con la pileta y el valle de fondo", "exteriores latitud28 loft", "g-wide"),
+    ("loft/pileta-sol", "Latitud Loft: pileta sobre el deck frente a los pinos y las sierras", "exteriores latitud28 loft", "g-wide"),
+    ("loft/living-sillon", "Latitud Loft: living con sillón de madera, muro de piedra y lámpara de fibra", "interiores latitud28 loft", "g-tall"),
+    ("loft/cocina", "Latitud Loft: cocina con barra de piedra, banquetas y ventana a los pinos", "interiores latitud28 loft", "g-wide"),
+    ("loft/comedor-lampara", "Latitud Loft: comedor redondo bajo una lámpara de fibra natural", "interiores latitud28 loft", "g-tall"),
+    ("loft/dormitorio-cama", "Latitud Loft: dormitorio con cama doble y ventana al cerro", "interiores latitud28 loft", "g-wide"),
+    ("loft/dormitorio-vista", "Latitud Loft: cama frente a la ventana con vista al valle", "interiores latitud28 loft", "g-tall"),
+    ("loft/comedor-pileta", "Latitud Loft: mesa del comedor frente al deck y la pileta", "interiores latitud28 loft", "g-tall"),
+    ("loft/cocina-barra", "Latitud Loft: barra de madera sobre piedra con banquetas", "interiores latitud28 loft", "g-tall"),
+    ("loft/casa-cerro", "Latitud Loft: la casa sobre el cerro, entre pinos", "entorno latitud28 loft", "g-tall"),
+    ("loft/deck-entrada", "Latitud Loft: galería con parrilla de piedra y puerta ventana al comedor", "exteriores latitud28 loft", "g-wide"),
+    ("loft/bano", "Latitud Loft: baño con revestimiento de madera", "interiores latitud28 loft", ""),
+    ("loft/parrilla", "Latitud Loft: parrilla de piedra en la galería", "exteriores latitud28 loft", ""),
     ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", ""),
 ]
 
