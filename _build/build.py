@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261211l"
+VERSION = "20261214a"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
@@ -79,9 +79,22 @@ PHOTOS = [
     ("buenavista/bano", "Cabaña Buena Vista: baño con bacha sobre mesada de madera maciza", "interiores buenavista", "g-tall"),
     ("buenavista/entrada", "Cabaña Buena Vista: entrada entre columnas de piedra", "exteriores buenavista", ""),
     ("buenavista/casa-loma", "Cabaña Buena Vista en lo alto de la loma, entre pinos", "exteriores buenavista", "g-wide"),
-    ("latitud28/living", "Latitud 28: living con sillón de madera, muro de piedra y lámpara de fibra", "interiores latitud28", "g-tall"),
-    ("latitud28/cocina-barra", "Latitud 28: cocina con barra de piedra y ventana al bosque", "interiores latitud28", "g-tall"),
-    ("latitud28/comedor", "Latitud 28: comedor con mesa redonda bajo una lámpara de fibra", "interiores latitud28", "g-tall"),
+    # Latitud 28 (fotos del cliente, 2026-12-14; reemplazan los fotogramas del video)
+    ("latitud28/living-vista", "Latitud 28: living con sillón chesterfield y ventanal a las sierras", "interiores latitud28", "g-tall"),
+    ("latitud28/pileta-valle", "Latitud 28: pileta con reposeras frente al valle y los pinos", "exteriores latitud28", "g-tall"),
+    ("latitud28/exterior-deck", "Latitud 28: casa de piedra y madera con deck sobre la ladera", "exteriores latitud28", "g-wide"),
+    ("latitud28/cartel-lavandas", "Cartel de Latitud 28 en un muro de piedra, entre lavandas", "entorno latitud28", ""),
+    ("latitud28/exterior-lavandas", "Latitud 28: muro de piedra con lavandas al atardecer", "exteriores latitud28", ""),
+    ("latitud28/dormitorio-piedra", "Latitud 28: dormitorio con muro de piedra, cama doble y ventana a los pinos", "interiores latitud28", "g-tall"),
+    ("latitud28/deck-sillones", "Latitud 28: deck techado con sillones y vista a las sierras", "exteriores latitud28", "g-tall"),
+    ("latitud28/ventanal-pileta", "Latitud 28: ventanal del living con vista al bosque y la pileta", "interiores latitud28", "g-tall"),
+    ("latitud28/silla-colgante", "Latitud 28: silla colgante en el deck frente al valle", "exteriores latitud28", "g-tall"),
+    ("latitud28/living-hogar", "Latitud 28: living con hogar en muro de piedra y lámparas de fibra", "interiores latitud28", "g-tall"),
+    ("latitud28/galeria-mesa", "Latitud 28: galería techada con mesa larga de madera y bancos", "exteriores latitud28", "g-tall"),
+    ("latitud28/bano", "Latitud 28: baño con bacha sobre mesada de madera", "interiores latitud28", "g-wide"),
+    ("latitud28/dormitorio-blanco", "Latitud 28: cama doble con ropa blanca y muro de piedra", "interiores latitud28", "g-wide"),
+    ("latitud28/parrilla", "Latitud 28: parrilla de piedra", "exteriores latitud28", "g-wide"),
+    ("latitud28/exterior-acceso", "Latitud 28: acceso de ripio a la casa, con la galería al fondo", "exteriores latitud28", "g-wide"),
     ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", ""),
 ]
 
