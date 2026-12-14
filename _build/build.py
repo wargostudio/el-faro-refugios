@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261214a"
+VERSION = "20261214b"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
@@ -90,11 +90,20 @@ PHOTOS = [
     ("latitud28/ventanal-pileta", "Latitud 28: ventanal del living con vista al bosque y la pileta", "interiores latitud28", "g-tall"),
     ("latitud28/silla-colgante", "Latitud 28: silla colgante en el deck frente al valle", "exteriores latitud28", "g-tall"),
     ("latitud28/living-hogar", "Latitud 28: living con hogar en muro de piedra y lámparas de fibra", "interiores latitud28", "g-tall"),
+    ("latitud28/sillon-ventanal", "Latitud 28: sillón frente al ventanal con vista a las sierras", "interiores latitud28", "g-tall"),
+    ("latitud28/cocina-barra", "Latitud 28: cocina equipada con barra de piedra y banquetas", "interiores latitud28", "g-wide"),
+    ("latitud28/mesa-deck", "Latitud 28: mesa puesta en el deck, frente a los pinos", "exteriores latitud28", "g-wide"),
+    ("latitud28/comedor-mesa", "Latitud 28: mesa del comedor para seis, con ventanales al deck", "interiores latitud28", "g-tall"),
+    ("latitud28/comedor-living", "Latitud 28: comedor y living con ventanales al valle", "interiores latitud28", "g-tall"),
     ("latitud28/galeria-mesa", "Latitud 28: galería techada con mesa larga de madera y bancos", "exteriores latitud28", "g-tall"),
+    ("latitud28/dormitorio-ventana", "Latitud 28: cama doble frente a una ventana con vista al valle", "interiores latitud28", "g-tall"),
     ("latitud28/bano", "Latitud 28: baño con bacha sobre mesada de madera", "interiores latitud28", "g-wide"),
     ("latitud28/dormitorio-blanco", "Latitud 28: cama doble con ropa blanca y muro de piedra", "interiores latitud28", "g-wide"),
+    ("latitud28/dormitorio-twin", "Latitud 28: dormitorio con dos camas individuales y muro de piedra", "interiores latitud28", "g-wide"),
     ("latitud28/parrilla", "Latitud 28: parrilla de piedra", "exteriores latitud28", "g-wide"),
     ("latitud28/exterior-acceso", "Latitud 28: acceso de ripio a la casa, con la galería al fondo", "exteriores latitud28", "g-wide"),
+    ("latitud28/lavandas", "Lavandas en flor frente al deck de Latitud 28, con las sierras de fondo", "entorno latitud28", ""),
+    ("latitud28/cama-ventana", "Latitud 28: cama individual junto a la ventana y el muro de piedra", "interiores latitud28", ""),
     ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", ""),
 ]
 
