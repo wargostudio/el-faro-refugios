@@ -13,7 +13,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261214c"
+VERSION = "20261214d"
 DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
@@ -176,7 +176,9 @@ def gallery(items, filters=False):
 
 def head(meta, page):
     url = DOMAIN + ("" if page == "index.html" else page)
-    img = DOMAIN + "assets/img/" + meta.get("image", "fachada") + ".webp"
+    # Imagen para compartir (WhatsApp, Facebook…): JPG 1200x630 hecho con _build/og_images.py
+    og_stem = "index" if page == "404.html" else page[:-5]
+    img = DOMAIN + "assets/og/" + og_stem + ".jpg?v=" + VERSION
     robots = "noindex, follow" if page == "404.html" else "index, follow"
     extra = meta.get("head_extra", "")
     preload = f'<link rel="preload" as="image" href="assets/img/{meta["preload"]}.webp" fetchpriority="high">\n' if meta.get("preload") else ""
@@ -197,7 +199,13 @@ def head(meta, page):
 <meta property="og:description" content="{meta["desc"]}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{img}">
+<meta property="og:image:secure_url" content="{img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Refugios de Montaña · El Durazno, Córdoba">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{img}">
 <link rel="icon" href="favicon.ico?v={VERSION}" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v={VERSION}">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v={VERSION}">
