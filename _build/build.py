@@ -13,8 +13,8 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261214d"
-DOMAIN = "https://xn--elfarorefugiosdemontaa-4ec.com.ar/"
+VERSION = "20261217a"
+DOMAIN = "https://xn--refugiosdemontaa-lub.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
 WA = f"https://wa.me/{WA_NUM}?text={WA_TXT}"
@@ -260,6 +260,11 @@ def footer():
       <h4>Reservas</h4>
       <p><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp: +54 9 3546 65-1879</a></p>
       <a class="foot-cta" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>Consultar disponibilidad</span></a>
+      <h4 class="foot-ig-h">Instagram</h4>
+      <ul class="foot-links foot-ig">
+        <li><a href="https://www.instagram.com/buenavista_casademontana/" target="_blank" rel="noopener">{IG_SVG}@buenavista_casademontana</a></li>
+        <li><a href="https://www.instagram.com/latitud28.eldurazno/" target="_blank" rel="noopener">{IG_SVG}@latitud28.eldurazno</a></li>
+      </ul>
     </div>
     <a class="foot-brand" href="index.html" aria-label="Refugios de Montaña">
       {MARK.format(cls="")}
@@ -273,7 +278,7 @@ def footer():
 </footer>
 
 <a class="to-top" href="#top" data-totop aria-label="Volver arriba"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a>
-<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">{WA_SVG}</a>
+<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Consultar disponibilidad por WhatsApp">{WA_SVG}<span>Consultar disponibilidad</span></a>
 
 <div class="lb" data-lightbox role="dialog" aria-modal="true" aria-label="Galería ampliada" hidden>
   <button class="lb-close" data-lb-close aria-label="Cerrar">&times;</button>
