@@ -77,7 +77,7 @@ PHOTOS = [
     ("buenavista/dormitorio-piedra", "Cabaña Buena Vista: cama doble frente a un muro de piedra", "interiores buenavista", "g-wide"),
     ("buenavista/deck-velas", "Cabaña Buena Vista: velas sobre la mesa del deck al atardecer", "exteriores buenavista", "g-tall"),
     ("buenavista/bano", "Cabaña Buena Vista: baño con bacha sobre mesada de madera maciza", "interiores buenavista", "g-tall"),
-    ("buenavista/entrada", "Cabaña Buena Vista: entrada entre columnas de piedra", "exteriores buenavista", ""),
+    ("buenavista/entrada", "Cabaña Buena Vista: entrada entre columnas de piedra", "exteriores buenavista", "g-wide"),
     ("buenavista/casa-loma", "Cabaña Buena Vista en lo alto de la loma, entre pinos", "exteriores buenavista", "g-wide"),
     # Latitud 28 (fotos del cliente, 2026-12-14; reemplazan los fotogramas del video)
     ("latitud28/living-vista", "Latitud 28: living con sillón chesterfield y ventanal a las sierras", "interiores latitud28", "g-tall"),
@@ -119,7 +119,8 @@ PHOTOS = [
     ("loft/deck-entrada", "Latitud Loft: galería con parrilla de piedra y puerta ventana al comedor", "exteriores latitud28 loft", "g-wide"),
     ("loft/bano", "Latitud Loft: baño con revestimiento de madera", "interiores latitud28 loft", ""),
     ("loft/parrilla", "Latitud Loft: parrilla de piedra en la galería", "exteriores latitud28 loft", ""),
-    ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", ""),
+    ("buenavista/dormitorio-ventana", "Cabaña Buena Vista: cama doble junto al muro de piedra y un ventanal a los pinos", "interiores buenavista", "g-wide"),
+    ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", "g-wide"),
 ]
 
 ICONS = {
