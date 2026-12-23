@@ -12,6 +12,7 @@ import json
 import re
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -28,6 +29,8 @@ LABELS = {
     "cabana-la-julieta": "Cabaña La Julieta",
     "cabana-buena-vista": "Cabaña Buena Vista",
     "cabana-latitud-28": "Latitud 28 · Latitud Loft",
+    "cabana-mil-grullas-1": "Mil Grullas 1",
+    "cabana-mil-grullas-2": "Mil Grullas 2",
     "galeria": "Galería de fotos",
     "termas": "Termas del Sol",
     "como-llegar": "Cómo llegar",
@@ -38,17 +41,17 @@ LABELS = {
 TEMPLATE = """<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Kumbh+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#15323a}}
+  html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#1e4b51}}
   .bg{{position:absolute;inset:0;background:url('{img}') center/cover no-repeat}}
   .shade{{position:absolute;inset:0;background:
-    linear-gradient(to top, rgba(10,28,33,.88) 0%, rgba(10,28,33,.45) 38%, rgba(10,28,33,0) 62%),
-    linear-gradient(to bottom, rgba(10,28,33,.35), rgba(10,28,33,0) 30%)}}
+    linear-gradient(to top, rgba(14,42,47,.88) 0%, rgba(14,42,47,.45) 38%, rgba(14,42,47,0) 62%),
+    linear-gradient(to bottom, rgba(14,42,47,.35), rgba(14,42,47,0) 30%)}}
   .brand{{position:absolute;left:64px;bottom:58px;display:flex;align-items:center;gap:26px;color:#fff}}
-  .brand svg{{width:118px;height:59px;color:#d9c08f}}
-  .txt small{{display:block;font:400 15px/1 'Kumbh Sans',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d9c08f;margin-bottom:12px}}
+  .brand svg{{width:118px;height:59px;color:#e8ddca}}
+  .txt small{{display:block;font:400 15px/1 'Kumbh Sans',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#e8ddca;margin-bottom:12px}}
   .txt strong{{display:block;font:400 54px/1 'Gilda Display',serif;letter-spacing:.06em;text-transform:uppercase}}
-  .label{{position:absolute;left:64px;top:52px;background:rgba(10,28,33,.45);font:300 20px/1 'Kumbh Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fff;
-    padding:14px 22px;border:1px solid rgba(217,192,143,.8)}}
+  .label{{position:absolute;left:64px;top:52px;background:rgba(14,42,47,.45);font:300 20px/1 'Kumbh Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fff;
+    padding:14px 22px;border:1px solid rgba(232,221,202,.8)}}
 </style></head><body>
 <div class="bg"></div><div class="shade"></div>
 <div class="brand">
@@ -63,10 +66,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        for src in sorted(PAGES.glob("*.html")):
+        def make(src):
             stem = src.stem
-            if stem not in LABELS:
-                continue
             meta = json.loads(re.match(r"<!--META (.*)-->", src.read_text(encoding="utf-8").split("\n", 1)[0]).group(1))
             photo = ROOT / "assets" / "img" / (meta.get("image", "fachada") + ".webp")
             label = f'<div class="label">{LABELS[stem]}</div>' if stem != "index" else ""
@@ -74,13 +75,19 @@ def main():
             html.write_text(TEMPLATE.format(img=photo.as_uri(), label=label), encoding="utf-8")
             png = tmp / f"{stem}.png"
             subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                            f"--user-data-dir={tmp / ('perfil-' + stem)}",
                             "--allow-file-access-from-files", "--force-device-scale-factor=1",
                             "--window-size=1200,630", "--virtual-time-budget=6000",
                             f"--screenshot={png}", html.as_uri()],
-                           check=True, capture_output=True)
+                           check=True, capture_output=True, timeout=60)
             Image.open(png).convert("RGB").crop((0, 0, 1200, 630)).save(
                 OUT / f"{stem}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
-            print(stem, (OUT / f"{stem}.jpg").stat().st_size // 1024, "KB")
+            return f"{stem} {(OUT / f'{stem}.jpg').stat().st_size // 1024} KB"
+
+        # De a 4 a la vez para que no tarde
+        with ThreadPoolExecutor(4) as pool:
+            for line in pool.map(make, [p for p in sorted(PAGES.glob("*.html")) if p.stem in LABELS]):
+                print(line)
 
 
 if __name__ == "__main__":

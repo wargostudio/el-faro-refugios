@@ -13,11 +13,13 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261217a"
+VERSION = "20261223b"
 DOMAIN = "https://xn--refugiosdemontaa-lub.com.ar/"
 WA_NUM = "5493546651879"
 WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
 WA = f"https://wa.me/{WA_NUM}?text={WA_TXT}"
+# Venta de cabañas y terrenos: cuando el cliente pase el link de la inmobiliaria, cambiarlo solo acá
+BUY = f"https://wa.me/{WA_NUM}?text=Hola!%20Me%20interesa%20comprar%20una%20caba%C3%B1a%20o%20un%20terreno%20en%20El%20Durazno"
 
 NAV = [
     ("index.html", "Inicio"),
@@ -31,7 +33,8 @@ NAV = [
 
 # (archivo, texto alternativo, categoría, clase de tamaño en la grilla)
 # Páginas que no están en el menú pero van al sitemap
-EXTRA_PAGES = ["cabana-zinnia.html", "cabana-la-julieta.html", "cabana-buena-vista.html", "cabana-latitud-28.html"]
+EXTRA_PAGES = ["cabana-zinnia.html", "cabana-la-julieta.html", "cabana-buena-vista.html", "cabana-latitud-28.html",
+               "cabana-mil-grullas-1.html", "cabana-mil-grullas-2.html"]
 
 PHOTOS = [
     ("deck-atardecer", "Cabaña Buena Vista: atardecer sobre las sierras desde el ventanal", "exteriores buenavista", "g-tall"),
@@ -121,6 +124,52 @@ PHOTOS = [
     ("loft/parrilla", "Latitud Loft: parrilla de piedra en la galería", "exteriores latitud28 loft", ""),
     ("buenavista/dormitorio-ventana", "Cabaña Buena Vista: cama doble junto al muro de piedra y un ventanal a los pinos", "interiores buenavista", "g-wide"),
     ("buenavista/pajaro-deck", "Un pájaro posado en la baranda del deck de Buena Vista, entre los pinos", "entorno buenavista", "g-wide"),
+    # Buena Vista y Mil Grullas (fotos de Drive del cliente, 2026-12-23). El orden de cada bloque completa filas enteras de la grilla.
+    ("buenavista/deck-sillones", "Cabaña Buena Vista: sillones de madera en el deck, entre los pinos", "exteriores buenavista", "g-wide"),
+    ("buenavista/silla-colgante", "Cabaña Buena Vista: silla colgante en la galería", "exteriores buenavista", "g-tall"),
+    ("buenavista/hamaca-valle", "Cabaña Buena Vista: una tarde en la silla colgante, con el valle de fondo", "exteriores buenavista", "g-wide"),
+    ("buenavista/bano-banera", "Cabaña Buena Vista: baño con bañera y ventana al jardín", "interiores buenavista", ""),
+    ("buenavista/dormitorio-reflejo", "Cabaña Buena Vista: el atardecer reflejado en el ventanal de la suite", "interiores buenavista", ""),
+    ("buenavista/bano-espejo", "Cabaña Buena Vista: baño con espejo redondo y mesada de madera", "interiores buenavista", "g-tall"),
+    ("buenavista/dormitorio-lavandas", "Cabaña Buena Vista: la suite vista desde las lavandas", "interiores buenavista", ""),
+    ("buenavista/living-comedor", "Cabaña Buena Vista: living, comedor y cocina con muros de piedra", "interiores buenavista", "g-wide"),
+    ("buenavista/deck-techado", "Cabaña Buena Vista: deck techado con sillones y asador", "exteriores buenavista", "g-tall"),
+    ("buenavista/cocina", "Cabaña Buena Vista: cocina con azulejos y mesada de madera", "interiores buenavista", ""),
+    ("buenavista/dormitorio-twin", "Cabaña Buena Vista: dormitorio con dos camas y ventana al jardín", "interiores buenavista", "g-wide"),
+    ("buenavista/living-deck", "Cabaña Buena Vista: living con hogar y salida al deck", "interiores buenavista", ""),
+    ("buenavista/deck-mesa", "Cabaña Buena Vista: mesa de madera en el deck, entre los pinos", "exteriores buenavista", ""),
+    ("milgrullas1/casa-rio", "Mil Grullas 1: la casa con su deck y su pileta entre los pinos, junto al río", "exteriores milgrullas1", "g-wide"),
+    ("milgrullas1/living-hogar", "Mil Grullas 1: living con hogar, sillón blanco y ventanales", "interiores milgrullas1", ""),
+    ("milgrullas1/deck-pileta", "Mil Grullas 1: deck de madera con reposeras y pileta sobre el río", "exteriores milgrullas1", "g-wide"),
+    ("milgrullas1/bano-espejo", "Mil Grullas 1: baño con bacha de piedra y espejo de madera", "interiores milgrullas1", ""),
+    ("milgrullas1/dormitorio-pileta", "Mil Grullas 1: dormitorio con ventanas en esquina a la pileta y los pinos", "interiores milgrullas1", "g-wide"),
+    ("milgrullas1/pileta-sol", "Mil Grullas 1: pileta sobre el deck con el sol de la tarde", "exteriores milgrullas1", ""),
+    ("milgrullas1/parrilla", "Mil Grullas 1: parrilla de piedra con mesa de madera", "exteriores milgrullas1", ""),
+    ("milgrullas1/dormitorio-piedra", "Mil Grullas 1: cama doble frente a un muro de piedra", "interiores milgrullas1", ""),
+    ("milgrullas1/living-comedor", "Mil Grullas 1: living comedor con cocina de piedra al fondo", "interiores milgrullas1", "g-wide"),
+    ("milgrullas1/deck-hamaca", "Mil Grullas 1: deck con silla colgante frente al río", "exteriores milgrullas1", ""),
+    ("milgrullas1/cocina", "Mil Grullas 1: cocina con paredes de piedra y barra de madera", "interiores milgrullas1", ""),
+    ("milgrullas1/deck-rio", "Mil Grullas 1: deck con sillones de madera y el río al costado", "exteriores milgrullas1", "g-wide"),
+    ("milgrullas1/pileta-rio", "Mil Grullas 1: pileta sobre el deck y el río entre los pinos", "exteriores milgrullas1", ""),
+    ("milgrullas1/living-ventanales", "Mil Grullas 1: living con ventanales al deck", "interiores milgrullas1", "g-wide"),
+    ("milgrullas1/bano", "Mil Grullas 1: baño con mesada de madera maciza", "interiores milgrullas1", ""),
+    ("milgrullas1/acceso", "Mil Grullas 1: acceso a la casa bajo la pérgola", "exteriores milgrullas1", ""),
+    ("milgrullas1/dormitorio-madera", "Mil Grullas 1: dormitorio con pared de madera y salamandra", "interiores milgrullas1", "g-wide"),
+    ("milgrullas2/pileta-deck", "Mil Grullas 2: pileta y deck de madera frente al bosque", "exteriores milgrullas2", "g-wide"),
+    ("milgrullas2/hamacas-rio", "Mil Grullas 2: hamacas colgantes en el deck, frente al bosque", "exteriores milgrullas2", ""),
+    ("milgrullas2/deck-galeria", "Mil Grullas 2: deck largo con pileta y galería techada", "exteriores milgrullas2", "g-wide"),
+    ("milgrullas2/living-vista", "Mil Grullas 2: living con ventanales al deck y al río", "interiores milgrullas2", ""),
+    ("milgrullas2/dormitorio-twin", "Mil Grullas 2: dormitorio con dos camas y ventanas en esquina a los pinos", "interiores milgrullas2", ""),
+    ("milgrullas2/galeria-mesa", "Mil Grullas 2: mesa larga y parrilla de piedra en la galería", "exteriores milgrullas2", "g-wide"),
+    ("milgrullas2/bano", "Mil Grullas 2: baño con bañera y revestimiento de madera", "interiores milgrullas2", ""),
+    ("milgrullas2/pileta-reposeras", "Mil Grullas 2: pileta con reposeras entre los pinos", "exteriores milgrullas2", ""),
+    ("milgrullas2/comedor", "Mil Grullas 2: comedor con lámparas de fibra y living al fondo", "interiores milgrullas2", ""),
+    ("milgrullas2/deck-tarde", "Mil Grullas 2: una tarde en el deck, frente a los pinos", "exteriores milgrullas2", "g-wide"),
+    ("milgrullas2/living-hogar", "Mil Grullas 2: living con sillones y hogar de piedra", "interiores milgrullas2", ""),
+    ("milgrullas2/bano-piedra", "Mil Grullas 2: baño con bacha de apoyo y espejo de madera", "interiores milgrullas2", "g-tall"),
+    ("milgrullas2/parrilla", "Mil Grullas 2: parrilla de piedra y mesa con vista al río", "exteriores milgrullas2", ""),
+    ("milgrullas2/living", "Mil Grullas 2: living con techo alto, hogar y sillones blancos", "interiores milgrullas2", ""),
+    ("milgrullas2/dormitorio-piedra", "Mil Grullas 2: cama doble con muro de piedra", "interiores milgrullas2", ""),
 ]
 
 ICONS = {
@@ -163,6 +212,18 @@ WA_SVG = ('<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.4.5.5 7
           '0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 '
           '1.4-1.4 3.4s1.5 3.9 1.7 4.2c.2.3 2.9 4.5 7.1 6.3 1 .4 1.8.7 2.4.9 1 .3 1.9.3 2.6.2.8-.1 2.3-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5z"/></svg>')
 
+BUY_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg>')
+
+# Franja de venta: solo se ve en celular y tablet (en escritorio está el botón flotante izquierdo)
+BUY_BAND = f"""<section class="buy-band">
+  <div class="wrap">
+    <p class="kicker">Tu lugar en la montaña</p>
+    <h2 class="title">¿Y si te quedás para <span class="script-inline">siempre</span>?</h2>
+    <p>También vendemos cabañas y terrenos en El Durazno.</p>
+    <a class="btn btn-dark" href="{BUY}" target="_blank" rel="noopener">Comprá tu cabaña o terreno</a>
+  </div>
+</section>"""
+
 MARK = ('<svg class="{cls}" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
         '<path d="M2 56 L34 22 L50 38 L72 12 L118 56"/><path d="M61.8 24 l5.2 4 5.5-5 5.5 5 6.3-4"/></svg>')
 
@@ -191,7 +252,7 @@ def head(meta, page):
 <title>{meta["title"]}</title>
 <meta name="description" content="{meta["desc"]}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#15323a">
+<meta name="theme-color" content="#1e4b51">
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
@@ -260,7 +321,7 @@ def footer():
     <div class="foot-col">
       <h4>Reservas</h4>
       <p><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp: +54 9 3546 65-1879</a></p>
-      <a class="foot-cta" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>Consultar disponibilidad</span></a>
+      <a class="foot-cta" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>Hablemos de tu escapada</span></a>
       <h4 class="foot-ig-h">Instagram</h4>
       <ul class="foot-links foot-ig">
         <li><a href="https://www.instagram.com/buenavista_casademontana/" target="_blank" rel="noopener">{IG_SVG}@buenavista_casademontana</a></li>
@@ -280,6 +341,8 @@ def footer():
 
 <a class="to-top" href="#top" data-totop aria-label="Volver arriba"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a>
 <a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Consultar disponibilidad por WhatsApp">{WA_SVG}<span>Consultar disponibilidad</span></a>
+
+<a class="buy-float" href="{BUY}" target="_blank" rel="noopener">{BUY_SVG}<span>Comprá tu cabaña o terreno</span></a>
 
 <div class="lb" data-lightbox role="dialog" aria-modal="true" aria-label="Galería ampliada" hidden>
   <button class="lb-close" data-lb-close aria-label="Cerrar">&times;</button>
@@ -312,6 +375,8 @@ def render(text):
             return WA_NUM
         if key == "WA_SVG":
             return WA_SVG
+        if key == "BUY_BAND":
+            return BUY_BAND
         if key == "IG_SVG":
             return IG_SVG
         if key == "GALLERY_ALL":
@@ -350,7 +415,7 @@ def build():
         built.append(page)
     # sitemap
     urls = "\n".join(
-        f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc><lastmod>2026-12-11</lastmod><priority>{'1.0' if p == 'index.html' else '0.8'}</priority></url>"
+        f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc><lastmod>2026-12-23</lastmod><priority>{'1.0' if p == 'index.html' else '0.8'}</priority></url>"
         for p in [h for h, _ in NAV] + EXTRA_PAGES)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
