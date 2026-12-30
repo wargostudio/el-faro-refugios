@@ -253,6 +253,7 @@
       err.hidden = true;
       var lines = [
         "Hola! Quiero consultar disponibilidad en Refugios de Montaña.",
+        "Cabaña: " + (form.cabana.value || "todavía no elegí"),
         "Nombre: " + form.nombre.value.trim(),
         "Llegada: " + fmt(form.llegada.value),
         "Salida: " + fmt(form.salida.value),

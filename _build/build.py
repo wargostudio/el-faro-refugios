@@ -10,14 +10,53 @@ Cada archivo de _build/pages/ empieza con una línea  <!--META {...json...}-->
 import json
 import pathlib
 import re
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_build" / "pages"
-VERSION = "20261223b"
+VERSION = "20261230a"
 DOMAIN = "https://xn--refugiosdemontaa-lub.com.ar/"
-WA_NUM = "5493546651879"
-WA_TXT = "Hola!%20Quiero%20consultar%20disponibilidad%20en%20Refugios%20de%20Monta%C3%B1a"
-WA = f"https://wa.me/{WA_NUM}?text={WA_TXT}"
+WA_NUM = "5493546540940"
+
+
+def wa_link(text):
+    return f"https://wa.me/{WA_NUM}?text={urllib.parse.quote(text, safe='!')}"
+
+
+# Botones generales (sin cabaña elegida): el mensaje lo aclara, así quien responde sabe que tiene que preguntar
+WA = wa_link("Hola! Quiero consultar disponibilidad en Refugios de Montaña. Todavía no elegí cabaña.")
+
+# clave: (nombre en el mensaje de WhatsApp, opción en el formulario de Contacto)
+CABANAS = {
+    "zinnia": ("la cabaña Zinnia", "Zinnia (hasta 4 personas)"),
+    "julieta": ("la cabaña La Julieta", "La Julieta (hasta 5 personas)"),
+    "buenavista": ("la cabaña Buena Vista", "Buena Vista (hasta 4 personas)"),
+    "latitud28": ("la casa Latitud 28", "Latitud 28 (5 o 6 personas)"),
+    "loft": ("Latitud Loft", "Latitud Loft (2, con opción a 1 o 2 menores)"),
+    "latitud": ("Latitud 28 o Latitud Loft", None),
+    "milgrullas1": ("la cabaña Mil Grullas 1", "Mil Grullas 1 (hasta 4 personas)"),
+    "milgrullas2": ("la cabaña Mil Grullas 2", "Mil Grullas 2 (4, con opción a 5)"),
+}
+
+# Precio "desde" por noche. PENDIENTE del cliente: mientras esté vacío no se muestra nada.
+# Ejemplo:  "zinnia": "$ 000.000"
+DESDE = {}
+
+# Única ficha de Google Maps confirmada (la publican los dueños de Latitud 28). Faltan los puntos de las demás cabañas.
+MAPA_L28 = "https://www.google.com/maps?cid=9044891085745593013"
+MAPA_EMBED = MAPA_L28 + "&amp;hl=es-419&amp;z=15&amp;output=embed"
+
+
+def wa_cabana(key):
+    if key == "ubicacion":
+        return wa_link("Hola! Necesito la ubicación exacta de la cabaña: ")
+    return wa_link(f"Hola! Quiero consultar disponibilidad en {CABANAS[key][0]} (Refugios de Montaña).")
+
+
+def desde(key):
+    return f'<p class="desde">Desde <strong>{DESDE[key]}</strong> por noche</p>' if DESDE.get(key) else ""
+
+
 # Venta de cabañas y terrenos: cuando el cliente pase el link de la inmobiliaria, cambiarlo solo acá
 BUY = f"https://wa.me/{WA_NUM}?text=Hola!%20Me%20interesa%20comprar%20una%20caba%C3%B1a%20o%20un%20terreno%20en%20El%20Durazno"
 
@@ -280,12 +319,12 @@ def head(meta, page):
 {extra}</head>"""
 
 
-def header(page, light, extra_cls="", nav_page=""):
+def header(page, light, extra_cls="", nav_page="", wa=WA):
     links = []
     for href, label in NAV:
         cur = ' aria-current="page"' if href == (nav_page or page) else ""
         links.append(f'    <a href="{href}"{cur}>{label}</a>')
-    links.append(f'    <a class="nav-cta" href="{WA}" target="_blank" rel="noopener">Reservar</a>')
+    links.append(f'    <a class="nav-cta" href="{wa}" target="_blank" rel="noopener">Reservar</a>')
     nav = "\n".join(links)
     body_cls = ("inner" if light else "home") + (" " + extra_cls if extra_cls else "")
     return f"""<body class="{body_cls}">
@@ -303,7 +342,7 @@ def header(page, light, extra_cls="", nav_page=""):
 """
 
 
-def footer():
+def footer(wa=WA):
     links = "\n".join(f'        <li><a href="{h}">{l}</a></li>' for h, l in NAV[1:])
     return f"""
 <footer class="footer">
@@ -320,8 +359,8 @@ def footer():
     </div>
     <div class="foot-col">
       <h4>Reservas</h4>
-      <p><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp: +54 9 3546 65-1879</a></p>
-      <a class="foot-cta" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>Hablemos de tu escapada</span></a>
+      <p><a href="https://wa.me/{WA_NUM}" target="_blank" rel="noopener">WhatsApp: +54 9 3546 54-0940</a></p>
+      <a class="foot-cta" href="{wa}" target="_blank" rel="noopener">{WA_SVG}<span>Hablemos de tu escapada</span></a>
       <h4 class="foot-ig-h">Instagram</h4>
       <ul class="foot-links foot-ig">
         <li><a href="https://www.instagram.com/buenavista_casademontana/" target="_blank" rel="noopener">{IG_SVG}@buenavista_casademontana</a></li>
@@ -340,7 +379,7 @@ def footer():
 </footer>
 
 <a class="to-top" href="#top" data-totop aria-label="Volver arriba"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></a>
-<a class="wa-float" href="{WA}" target="_blank" rel="noopener" aria-label="Consultar disponibilidad por WhatsApp">{WA_SVG}<span>Consultar disponibilidad</span></a>
+<a class="wa-float" href="{wa}" target="_blank" rel="noopener" aria-label="Consultar disponibilidad por WhatsApp">{WA_SVG}<span>Consultar disponibilidad</span></a>
 
 <a class="buy-float" href="{BUY}" target="_blank" rel="noopener">{BUY_SVG}<span>Comprá tu cabaña o terreno</span></a>
 
@@ -371,6 +410,16 @@ def render(text):
         key = m.group(1).strip()
         if key == "WA":
             return WA
+        if key.startswith("WA:"):
+            return wa_cabana(key.split(":", 1)[1])
+        if key.startswith("DESDE:"):
+            return desde(key.split(":", 1)[1])
+        if key == "MAPA_L28":
+            return MAPA_L28
+        if key == "MAPA_EMBED":
+            return MAPA_EMBED
+        if key == "CABANA_OPTIONS":
+            return "\n".join(f'          <option value="{o.partition(" (")[0]}">{o}</option>' for _, o in CABANAS.values() if o)
         if key == "WA_NUM":
             return WA_NUM
         if key == "WA_SVG":
@@ -400,6 +449,14 @@ def render(text):
     return re.sub(r"\{\{([^}]+)\}\}", rep, text)
 
 
+def faq_schema(body):
+    """Datos estructurados de Preguntas, sacados de las mismas tarjetas para que nunca queden distintos."""
+    qa = re.findall(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", body, re.S)
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in qa]}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
+
+
 def build():
     built = []
     for src in sorted(PAGES.glob("*.html")):
@@ -407,15 +464,18 @@ def build():
         first, body = raw.split("\n", 1)
         meta = json.loads(re.match(r"<!--META (.*)-->", first).group(1))
         page = src.name
-        html = head(meta, page) + "\n" + header(page, meta.get("light", True), meta.get("body_class", ""), meta.get("nav", ""))
+        if meta.get("faq_schema"):
+            meta["head_extra"] = faq_schema(body)
+        wa = wa_cabana(meta["cabana"]) if meta.get("cabana") else WA
+        html = head(meta, page) + "\n" + header(page, meta.get("light", True), meta.get("body_class", ""), meta.get("nav", ""), wa)
         if meta.get("splash"):
             html += SPLASH
-        html += '<main id="contenido">\n' + render(body).rstrip() + "\n</main>\n" + footer()
+        html += '<main id="contenido">\n' + render(body).rstrip() + "\n</main>\n" + footer(wa)
         (ROOT / page).write_text(html, encoding="utf-8")
         built.append(page)
     # sitemap
     urls = "\n".join(
-        f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc><lastmod>2026-12-23</lastmod><priority>{'1.0' if p == 'index.html' else '0.8'}</priority></url>"
+        f"  <url><loc>{DOMAIN}{'' if p == 'index.html' else p}</loc><lastmod>2026-12-30</lastmod><priority>{'1.0' if p == 'index.html' else '0.8'}</priority></url>"
         for p in [h for h, _ in NAV] + EXTRA_PAGES)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
